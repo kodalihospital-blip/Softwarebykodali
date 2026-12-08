@@ -1,0 +1,37 @@
+# ==============================================================================
+# KODALI HOSPITAL MANAGEMENT SYSTEM (KHMS) - NETLIFY CONFIGURATION
+# Production Deployment Configuration for Netlify CDN & Serverless Functions
+# ==============================================================================
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  included_files = ["data/**"]
+
+# Forward all /api/* requests to the serverless Express function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+
+# Forward QR Anti-Tamper Verification portal to serverless function
+[[redirects]]
+  from = "/verify/*"
+  to = "/.netlify/functions/api/verify/:splat"
+  status = 200
+
+# SPA fallback: Route all frontend navigation to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Production Security Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

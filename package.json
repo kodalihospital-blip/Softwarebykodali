@@ -1,0 +1,41 @@
+{
+  "name": "kodali-hospital-software",
+  "version": "1.0.0",
+  "description": "Hospital Management & Prescription Software for Kodali Hospital, Tenali",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test/test-all-items.js",
+    "audit": "node scripts/verify_deployment_readiness.js"
+  },
+  "keywords": [
+    "hospital",
+    "ehr",
+    "prescription",
+    "pharmacy",
+    "reception",
+    "doctor"
+  ],
+  "author": "Kodali Hospital",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^7.10.0",
+    "@supabase/server": "^1.9.1",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "node-cron": "^4.6.0",
+    "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4",
+    "serverless-http": "^4.0.0",
+    "three": "^0.186.0",
+    "ws": "^8.22.0",
+    "xlsx": "^0.18.5"
+  }
+}
